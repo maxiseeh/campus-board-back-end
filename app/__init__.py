@@ -1,6 +1,6 @@
 from flask import Flask, jsonify
 from .config import Config
-from .extensions import cors, db
+from .extensions import cors, db, migrate
 from .routes import register_routes
 
 
@@ -10,6 +10,7 @@ def create_app(config: type[Config] = Config) -> Flask:
 
     cors.init_app(app, supports_credentials=True, origins="*")
     db.init_app(app)
+    migrate.init_app(app, db)
 
     register_routes(app)
 
